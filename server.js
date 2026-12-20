@@ -50,6 +50,8 @@ app.get('/proxy', async (req, res) => {
     });
 
     const contentType = upstream.headers['content-type'] || 'application/octet-stream';
+    res.removeHeader('X-Frame-Options');
+    res.removeHeader('Content-Security-Policy');
     res.status(upstream.status).set('Content-Type', contentType);
 
     if (!contentType.includes('text/html')) {
